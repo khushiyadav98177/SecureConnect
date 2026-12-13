@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureConnect</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header><div><span class="logo">SC</span><strong>SecureConnect</strong></div><span id="status">Not logged in</span></header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">LAB 04 · WEB DEV III</p>
+      <h1>Private notes.<br><span>Real-time conversations.</span></h1>
+      <p class="muted">A secure communication platform powered by JWT, bcrypt, MongoDB and Socket.IO.</p>
+    </section>
+
+    <section class="panel" id="authPanel">
+      <div class="tabs"><button class="tab active" data-mode="login">Login</button><button class="tab" data-mode="signup">Create account</button></div>
+      <form id="authForm">
+        <label id="usernameLabel" class="hidden">Username<input id="username" autocomplete="username" /></label>
+        <label>Email<input id="email" type="email" required autocomplete="email" /></label>
+        <label>Password<input id="password" type="password" required minlength="6" autocomplete="current-password" /></label>
+        <button class="primary" type="submit" id="authSubmit">Login securely</button>
+      </form>
+      <p id="authMessage" class="message"></p>
+    </section>
+
+    <section id="workspace" class="hidden">
+      <div class="welcome"><div><p class="eyebrow">YOUR WORKSPACE</p><h2 id="welcomeName">Welcome</h2></div><button id="logout" class="secondary">Log out</button></div>
+      <div class="columns">
+        <section class="panel">
+          <h3>My secure notes</h3>
+          <form id="noteForm">
+            <label>Note title<input id="noteTitle" required maxlength="100" placeholder="e.g. Project ideas" /></label>
+            <label>Note content<textarea id="noteContent" required rows="4" placeholder="Write your private note..."></textarea></label>
+            <button class="primary" type="submit">Save note</button>
+          </form>
+          <p id="noteMessage" class="message"></p><div id="notesList"></div>
+        </section>
+        <section class="panel">
+          <h3>Live group chat <span class="live-dot"></span></h3>
+          <p class="muted small">Messages are shared in the general room. Login token is also used to authenticate the socket connection.</p>
+          <div id="chatMessages" class="chat-box"></div>
+          <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="1000" placeholder="Write a message..." required /><button class="primary" type="submit">Send</button></form>
+          <p id="chatMessage" class="message"></p>
+        </section>
+      </div>
+      <section id="adminPanel" class="panel hidden"><h3>Admin: registered users</h3><button id="loadUsers" class="secondary">Load users</button><pre id="usersOutput"></pre></section>
+    </section>
+    <footer>SecureConnect · Built for Lab 4 · Authentication • Authorization • Real-time communication</footer>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
